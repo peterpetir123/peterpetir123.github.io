@@ -155,17 +155,17 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen3.5-4B Local Agent (Q4_K_M + rusdi CLI) -->
+          <!-- Qwen3.5-4B Uncensored Local Agent (Q4_K_M) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-local-agent" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-4B Local Agent (Q4_K_M + rusdi CLI)</span>
+                  <span class="project-name">Qwen3.5-4B Uncensored Local Agent (Q4_K_M)</span>
                 </a>
               </div>
               <p class="card-desc">
-                AI lokal <strong>100% CPU-only (0 GPU, kompatibel laptop RAM 8 GB)</strong> berbasis <strong>Qwen3.5-4B (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, 2.51 GiB)</strong> dan harness terminal Rust <code style="font-family: var(--font-mono); color: #fff;">rusdi</code> (2.1 MB) — hadir dengan <strong>Context Window 8192</strong>, <strong>Native Tool Calling</strong> aman, <strong>3 lapis Anti-Loop</strong>, dan output ASCII math bebas LaTeX.
+                AI lokal <strong>100% CPU-only (0 GPU, kompatibel laptop RAM 8 GB)</strong> berbasis <strong>Qwen3.5-4B Uncensored (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, 2.51 GiB)</strong> dengan harness terminal Rust (2.1 MB) — hadir dengan <strong>Context Window 8192</strong>, <strong>Native Tool Calling</strong> aman, <strong>3 lapis Anti-Loop</strong>, dan output ASCII math bebas LaTeX.
               </p>
               <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
                 • <strong>Model &amp; Context 8192:</strong> Kuantisasi <code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code> (<code style="font-family: var(--font-mono); color: #fff;">5.13 BPW</code>, 2.51 GiB) dengan tensor sensitif (<code style="font-family: var(--font-mono); color: #fff;">token_embd</code>, <code style="font-family: var(--font-mono); color: #fff;">attn_v</code>, <code style="font-family: var(--font-mono); color: #fff;">ffn_down</code>) tetap <code style="font-family: var(--font-mono); color: #fff;">Q6_K</code>; hybrid 75% DeltaNet + KV-cache <code style="font-family: var(--font-mono); color: #fff;">q8_0</code> menjaga <code style="font-family: var(--font-mono); color: #fff;">ctx-size 8192</code> tetap ringan.<br>
@@ -221,7 +221,7 @@
 
               <!-- Tata Cara Pemasangan -->
               <details class="install-guide">
-                <summary>Tata Cara Pemasangan (llama.cpp + rusdi / Ollama)</summary>
+                <summary>Tata Cara Pemasangan (llama.cpp / Ollama)</summary>
                 <div class="install-guide-body">
                   <div><strong>1. Unduh model GGUF (2.51 GiB) &amp; jalankan <code>llama-server</code> (CPU-only):</strong></div>
                   <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-Local-Q4KM-GGUF/resolve/main/Qwen3.5-4B-HauhauCS-Aggressive-Q4_K_M.gguf
@@ -230,13 +230,9 @@ llama-server -m Qwen3.5-4B-HauhauCS-Aggressive-Q4_K_M.gguf \
   --alias Qwen3.5-4B --host 127.0.0.1 --port 8081 \
   --threads 4 --parallel 1 --ctx-size 8192 --jinja \
   --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0</code></pre>
-                  <div><strong>2. Build &amp; jalankan <code>rusdi</code> CLI (butuh Rust/Cargo &amp; Python 3):</strong></div>
-                  <pre><code>git clone https://github.com/peterpetir123/qwen3.5-4b-local-agent.git
-cd qwen3.5-4b-local-agent/rusdi &amp;&amp; cargo build --release
-./target/release/rusdi</code></pre>
-                  <div><strong>Alternatif Cepat (Ollama):</strong></div>
+                  <div><strong>2. Alternatif Cepat (Ollama):</strong></div>
                   <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-Local-Q4KM-GGUF/resolve/main/Modelfile
-ollama create qwen3.5-4b-local -f Modelfile &amp;&amp; ollama run qwen3.5-4b-local</code></pre>
+ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4b-uncensored</code></pre>
                 </div>
               </details>
 
@@ -257,18 +253,18 @@ ollama create qwen3.5-4b-local -f Modelfile &amp;&amp; ollama run qwen3.5-4b-loc
                   class="project-btn-secondary"
                 >
                   <span>GitHub</span>
-                  <span>Code, rusdi &amp; Install ↗</span>
+                  <span>Code &amp; Install Guide ↗</span>
                 </a>
               </div>
             </div>
             <div class="tech-tags">
-              <span class="tag">Qwen3.5-4B (Q4_K_M)</span>
+              <span class="tag">Qwen3.5-4B Uncensored (Q4_K_M)</span>
               <span class="tag">2.51 GiB</span>
               <span class="tag">CPU-Only (0 GPU)</span>
               <span class="tag">Context 8192</span>
               <span class="tag">Native Tool Calling</span>
               <span class="tag">3-Layer Anti-Loop</span>
-              <span class="tag">Rust CLI (rusdi)</span>
+              <span class="tag">Rust CLI</span>
               <span class="tag">Min RAM 8 GB</span>
             </div>
           </div>
