@@ -155,6 +155,124 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
+          <!-- Qwen3.5-4B Local Agent (Q4_K_M + rusdi CLI) -->
+          <div class="project-card project-card--new">
+            <span class="badge-new-project">NEW PROJECT</span>
+            <div>
+              <div class="project-title-row">
+                <a href="https://github.com/peterpetir123/qwen3.5-4b-local-agent" target="_blank" rel="noopener noreferrer" class="project-link-header">
+                  <span class="project-name">Qwen3.5-4B Local Agent (Q4_K_M + rusdi CLI)</span>
+                </a>
+              </div>
+              <p class="card-desc">
+                AI lokal <strong>100% CPU-only (0 GPU, kompatibel laptop RAM 8 GB)</strong> berbasis <strong>Qwen3.5-4B (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, 2.51 GiB)</strong> dan harness terminal Rust <code style="font-family: var(--font-mono); color: #fff;">rusdi</code> (2.1 MB) — hadir dengan <strong>Context Window 8192</strong>, <strong>Native Tool Calling</strong> aman, <strong>3 lapis Anti-Loop</strong>, dan output ASCII math bebas LaTeX.
+              </p>
+              <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
+                • <strong>Model &amp; Context 8192:</strong> Kuantisasi <code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code> (<code style="font-family: var(--font-mono); color: #fff;">5.13 BPW</code>, 2.51 GiB) dengan tensor sensitif (<code style="font-family: var(--font-mono); color: #fff;">token_embd</code>, <code style="font-family: var(--font-mono); color: #fff;">attn_v</code>, <code style="font-family: var(--font-mono); color: #fff;">ffn_down</code>) tetap <code style="font-family: var(--font-mono); color: #fff;">Q6_K</code>; hybrid 75% DeltaNet + KV-cache <code style="font-family: var(--font-mono); color: #fff;">q8_0</code> menjaga <code style="font-family: var(--font-mono); color: #fff;">ctx-size 8192</code> tetap ringan.<br>
+                • <strong>Native Tool Calling &amp; Anti-Loop 3 Lapis:</strong> 3 tool aman (<code style="font-family: var(--font-mono); color: #fff;">read_file</code>, <code style="font-family: var(--font-mono); color: #fff;">list_dir</code>, <code style="font-family: var(--font-mono); color: #fff;">run_python</code> sandbox 5 detik — tanpa <code style="font-family: var(--font-mono); color: #fff;">run_shell</code>), batas <code style="font-family: var(--font-mono); color: #fff;">MAX_TOOL_ROUNDS=4</code>, detektor duplikat tool &amp; repetisi token, watchdog <code style="font-family: var(--font-mono); color: #fff;">SIGKILL</code> anti-infinite-loop, serta pembersih LaTeX instan (18/18 unit test lulus).<br>
+                • <strong>Spesifikasi Minimum Kompatibel:</strong> CPU 4-core x86_64 (AVX2) atau ARM64 · <strong>0 GPU (100% CPU-only)</strong> · <strong>RAM 8 GB min</strong> (<code style="font-family: var(--font-mono); color: #fff;">ctx 3072–8192</code> + KV <code style="font-family: var(--font-mono); color: #fff;">q8_0</code>; disarankan 12–16 GB bila dipakai bersamaan browser/IDE) · Storage kosong <strong>4 GB SSD</strong> · Linux / macOS / Windows.
+              </div>
+
+              <!-- Perbandingan Jujur vs Qwen3.5-9B -->
+              <div class="bench-compare">
+                <div class="bench-compare-header">
+                  <span>Perbandingan Lokal (Intel i5 · RAM 7.6 GiB · 0 GPU)</span>
+                  <span class="bench-compare-vs">vs Qwen3.5-9B</span>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-top">
+                    <span class="bench-metric-label">Kecepatan Generasi (100% CPU-Only)</span>
+                    <span class="bench-metric-delta">3×–4.5× lebih cepat</span>
+                  </div>
+                  <div class="bench-bar-row">
+                    <span class="bench-model-tag is-ours">4B Q4_K_M</span>
+                    <div class="bench-track"><div class="bench-fill is-ours" style="width: 92%;"></div></div>
+                    <span class="bench-val is-ours">5.7–10.5 t/s*</span>
+                  </div>
+                  <div class="bench-bar-row">
+                    <span class="bench-model-tag">9B Shrunk</span>
+                    <div class="bench-track"><div class="bench-fill" style="width: 24%;"></div></div>
+                    <span class="bench-val">1.25–2.35 t/s</span>
+                  </div>
+                </div>
+
+                <div class="bench-metric">
+                  <div class="bench-metric-top">
+                    <span class="bench-metric-label">Ukuran File GGUF (lebih kecil lebih ringan)</span>
+                    <span class="bench-metric-delta">-1.0 GiB lebih kecil</span>
+                  </div>
+                  <div class="bench-bar-row">
+                    <span class="bench-model-tag is-ours">4B Q4_K_M</span>
+                    <div class="bench-track"><div class="bench-fill is-ours" style="width: 72%;"></div></div>
+                    <span class="bench-val is-ours">2.51 GiB (ctx 8192)</span>
+                  </div>
+                  <div class="bench-bar-row">
+                    <span class="bench-model-tag">9B Shrunk</span>
+                    <div class="bench-track"><div class="bench-fill" style="width: 100%;"></div></div>
+                    <span class="bench-val">3.49 GiB (ctx 4096)</span>
+                  </div>
+                </div>
+
+                <div class="bench-footnote">
+                  *Terukur langsung di laptop Intel Core i5-1135G7 (0 GPU): <code>5.7–6.7 t/s</code> pada <code>ctx=8192</code> + 3 tool aktif (~4.9 GB RAM) dan <code>7.9–10.5 t/s</code> pada <code>ctx=3072</code> / beban ringan (~4.0 GB RAM). Tool <code>run_python</code> &amp; <code>list_dir</code> terverifikasi live.
+                </div>
+              </div>
+
+              <!-- Tata Cara Pemasangan -->
+              <details class="install-guide">
+                <summary>Tata Cara Pemasangan (llama.cpp + rusdi / Ollama)</summary>
+                <div class="install-guide-body">
+                  <div><strong>1. Unduh model GGUF (2.51 GiB) &amp; jalankan <code>llama-server</code> (CPU-only):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-Local-Q4KM-GGUF/resolve/main/Qwen3.5-4B-HauhauCS-Aggressive-Q4_K_M.gguf
+
+llama-server -m Qwen3.5-4B-HauhauCS-Aggressive-Q4_K_M.gguf \
+  --alias Qwen3.5-4B --host 127.0.0.1 --port 8081 \
+  --threads 4 --parallel 1 --ctx-size 8192 --jinja \
+  --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0</code></pre>
+                  <div><strong>2. Build &amp; jalankan <code>rusdi</code> CLI (butuh Rust/Cargo &amp; Python 3):</strong></div>
+                  <pre><code>git clone https://github.com/peterpetir123/qwen3.5-4b-local-agent.git
+cd qwen3.5-4b-local-agent/rusdi &amp;&amp; cargo build --release
+./target/release/rusdi</code></pre>
+                  <div><strong>Alternatif Cepat (Ollama):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-Local-Q4KM-GGUF/resolve/main/Modelfile
+ollama create qwen3.5-4b-local -f Modelfile &amp;&amp; ollama run qwen3.5-4b-local</code></pre>
+                </div>
+              </details>
+
+              <div class="project-actions">
+                <a
+                  href="https://huggingface.co/PeterPetir/Qwen3.5-4B-Local-Q4KM-GGUF"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>Hugging Face</span>
+                  <span class="project-btn-meta">Model 2.51 GiB ↗</span>
+                </a>
+                <a
+                  href="https://github.com/peterpetir123/qwen3.5-4b-local-agent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-secondary"
+                >
+                  <span>GitHub</span>
+                  <span>Code, rusdi &amp; Install ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Qwen3.5-4B (Q4_K_M)</span>
+              <span class="tag">2.51 GiB</span>
+              <span class="tag">CPU-Only (0 GPU)</span>
+              <span class="tag">Context 8192</span>
+              <span class="tag">Native Tool Calling</span>
+              <span class="tag">3-Layer Anti-Loop</span>
+              <span class="tag">Rust CLI (rusdi)</span>
+              <span class="tag">Min RAM 8 GB</span>
+            </div>
+          </div>
+
           <!-- HAFS — Harness Agent Factory & Skill -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
@@ -206,8 +324,7 @@
           </div>
 
           <!-- Qwen3.5-9B Shrunk + Extra Engine -->
-          <div class="project-card project-card--new">
-            <span class="badge-new-project">NEW PROJECT</span>
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-local-lab" target="_blank" rel="noopener noreferrer" class="project-link-header">
