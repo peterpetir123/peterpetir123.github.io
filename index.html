@@ -155,9 +155,77 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen3.5-4B Uncensored Local Agent (Q4_K_M) -->
+          <!-- Qwen3.5-4B DeepSeek-Distill Uncensored (Q4_K_M) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
+            <div>
+              <div class="project-title-row">
+                <a href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored" target="_blank" rel="noopener noreferrer" class="project-link-header">
+                  <span class="project-name">Qwen3.5-4B DeepSeek-Distill Uncensored (Q4_K_M)</span>
+                </a>
+              </div>
+              <p class="card-desc">
+                <strong>Proof of Concept (PoC)</strong> distilasi pengetahuan <strong>DeepSeek v4.1 Flash → Qwen3.5-4B Uncensored</strong> (<code style="font-family: var(--font-mono); color: #fff;">imatrix Q4_K_M</code>, <strong>2.61 GiB</strong>) untuk laptop <strong>RAM 8 GB · 0 GPU (100% CPU-only)</strong> — lebih bersih tanpa LaTeX mentah, coding lebih ringkas, bahasa Indonesia lebih terstruktur, dan <strong>Native Tool Calling 100% utuh</strong> tanpa kebocoran tag.
+              </p>
+              <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
+                • <strong>Pipeline Distilasi &amp; Sanitasi:</strong> <em>Response-based KD</em> 4 pilar (Coding 595 · Math 516 · Agent 601 · Bahasa 473; 2.185 train / 122 val) hasil kurasi dari 2.649 data guru — 252 baris kontaminasi dibuang, normalisasi <em>zero-width</em> / <code style="font-family: var(--font-mono); color: #fff;">&lt;|DSML|&gt;</code>, dilatih QLoRA (<code style="font-family: var(--font-mono); color: #fff;">r=32, α=64</code>) lalu dikemas <code style="font-family: var(--font-mono); color: #fff;">F16 → imatrix → Q4_K_M</code>.<br>
+                • <strong>Benchmark Lokal (Intel i5 · RAM 7.6 GiB · 0 GPU):</strong> Puncak <code style="font-family: var(--font-mono); color: #fff;">llama-bench</code> (<code style="font-family: var(--font-mono); color: #fff;">t=4</code> AVX-512) mencapai <strong>45.94 t/s</strong> baca prompt (<code style="font-family: var(--font-mono); color: #fff;">pp256</code>) &amp; <strong>10.19 t/s</strong> generasi (<code style="font-family: var(--font-mono); color: #fff;">tg32</code>); pada sesi <code style="font-family: var(--font-mono); color: #fff;">ctx=8192</code> + tools berjalan <strong>5.82–7.49 t/s</strong> (~4.45 GB RAM, 0 kebocoran markup).<br>
+                • <strong>Spesifikasi Minimum Kompatibel:</strong> CPU 4-core x86_64 (AVX2/AVX-512) atau ARM64 · <strong>0 GPU (100% CPU-only)</strong> · <strong>RAM 8 GB min</strong> (<code style="font-family: var(--font-mono); color: #fff;">ctx 4096–8192</code> + KV <code style="font-family: var(--font-mono); color: #fff;">q8_0</code>) · Storage kosong <strong>4 GB SSD</strong> · Linux / macOS / Windows.
+              </div>
+
+              <!-- Tata Cara Pemasangan -->
+              <details class="install-guide">
+                <summary>Tata Cara Pemasangan (llama.cpp / Ollama)</summary>
+                <div class="install-guide-body">
+                  <div><strong>1. Unduh model GGUF (2.61 GiB) &amp; jalankan <code>llama-server</code> (CPU-only):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-DeepSeek-Distill-Uncensored-Q4KM-GGUF/resolve/main/Qwen3.5-4B-DeepSeek-Distill-Uncensored-Q4_K_M.gguf
+
+llama-server -m Qwen3.5-4B-DeepSeek-Distill-Uncensored-Q4_K_M.gguf \
+  --alias Qwen3.5-4B-Distill --host 127.0.0.1 --port 8081 \
+  --threads 4 --parallel 1 --ctx-size 8192 --jinja \
+  --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0</code></pre>
+                  <div><strong>2. Alternatif Cepat (Ollama):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-4B-DeepSeek-Distill-Uncensored-Q4KM-GGUF/resolve/main/Modelfile
+ollama create qwen3.5-4b-deepseek-distill -f Modelfile
+OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run qwen3.5-4b-deepseek-distill</code></pre>
+                </div>
+              </details>
+
+              <div class="project-actions">
+                <a
+                  href="https://huggingface.co/PeterPetir/Qwen3.5-4B-DeepSeek-Distill-Uncensored-Q4KM-GGUF"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>Hugging Face</span>
+                  <span class="project-btn-meta">Model 2.61 GiB ↗</span>
+                </a>
+                <a
+                  href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-secondary"
+                >
+                  <span>GitHub</span>
+                  <span>Pipeline, Benchmark &amp; Install ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">DeepSeek → Qwen3.5-4B Distill</span>
+              <span class="tag">Uncensored (imatrix Q4_K_M)</span>
+              <span class="tag">2.61 GiB</span>
+              <span class="tag">CPU-Only (0 GPU)</span>
+              <span class="tag">10.19 t/s · pp 45.9 t/s</span>
+              <span class="tag">Context 8192</span>
+              <span class="tag">Native Tool Calling</span>
+              <span class="tag">Min RAM 8 GB</span>
+            </div>
+          </div>
+
+          <!-- Qwen3.5-4B Uncensored Local Agent (Q4_K_M) -->
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-local-agent" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -270,8 +338,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- HAFS — Harness Agent Factory & Skill -->
-          <div class="project-card project-card--new">
-            <span class="badge-new-project">NEW PROJECT</span>
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/hafs" target="_blank" rel="noopener noreferrer" class="project-link-header">
