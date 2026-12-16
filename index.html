@@ -155,17 +155,17 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen3.5-4B DeepSeek-Distill Uncensored (Q4_K_M) -->
+          <!-- Qwen3.5-4B DeepSeek-Distill (Q4_K_M) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-4B DeepSeek-Distill Uncensored (Q4_K_M)</span>
+                  <span class="project-name">Qwen3.5-4B DeepSeek-Distill (Q4_K_M)</span>
                 </a>
               </div>
               <p class="card-desc">
-                <strong>Proof of Concept (PoC)</strong> distilasi pengetahuan <strong>DeepSeek v4.1 Flash → Qwen3.5-4B Uncensored</strong> (<code style="font-family: var(--font-mono); color: #fff;">imatrix Q4_K_M</code>, <strong>2.61 GiB</strong>) untuk laptop <strong>RAM 8 GB · 0 GPU (100% CPU-only)</strong> — lebih bersih tanpa LaTeX mentah, coding lebih ringkas, bahasa Indonesia lebih terstruktur, dan <strong>Native Tool Calling 100% utuh</strong> tanpa kebocoran tag.
+                <strong>Proof of Concept (PoC)</strong> distilasi pengetahuan <strong>DeepSeek v4.1 Flash → Qwen3.5-4B</strong> (<code style="font-family: var(--font-mono); color: #fff;">imatrix Q4_K_M</code>, <strong>2.61 GiB</strong>) untuk laptop <strong>RAM 8 GB · 0 GPU (100% CPU-only)</strong> — lebih bersih tanpa LaTeX mentah, coding lebih ringkas, bahasa Indonesia lebih terstruktur, dan <strong>Native Tool Calling 100% utuh</strong> tanpa kebocoran tag.
               </p>
               <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
                 • <strong>Pipeline Distilasi &amp; Sanitasi:</strong> <em>Response-based KD</em> 4 pilar (Coding 595 · Math 516 · Agent 601 · Bahasa 473; 2.185 train / 122 val) hasil kurasi dari 2.649 data guru — 252 baris kontaminasi dibuang, normalisasi <em>zero-width</em> / <code style="font-family: var(--font-mono); color: #fff;">&lt;|DSML|&gt;</code>, dilatih QLoRA (<code style="font-family: var(--font-mono); color: #fff;">r=32, α=64</code>) lalu dikemas <code style="font-family: var(--font-mono); color: #fff;">F16 → imatrix → Q4_K_M</code>.<br>
@@ -214,7 +214,7 @@ OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run qwen3.5-4b-deepsee
             </div>
             <div class="tech-tags">
               <span class="tag">DeepSeek → Qwen3.5-4B Distill</span>
-              <span class="tag">Uncensored (imatrix Q4_K_M)</span>
+              <span class="tag">imatrix Q4_K_M</span>
               <span class="tag">2.61 GiB</span>
               <span class="tag">CPU-Only (0 GPU)</span>
               <span class="tag">10.19 t/s · pp 45.9 t/s</span>
