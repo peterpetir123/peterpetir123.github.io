@@ -72,15 +72,16 @@
         <div class="flagship-card">
           <div class="card-top">
             <h2 class="card-title">Velora OS</h2>
-            <span class="badge-flagship" id="velora-version-badge">IN ACTIVE DEVELOPMENT · v51-rel41</span>
+            <span class="badge-flagship" id="velora-version-badge">IN ACTIVE DEVELOPMENT · v53-rel43</span>
           </div>
           <p class="card-desc">
-            Lingkungan desktop Linux Debian (ARM64) mandiri dan brankas berkas terenkripsi dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
+            Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi, dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
           </p>
           <div class="card-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
             • <strong>Core &amp; Runtime:</strong> Rootfs Debian 13 (Trixie ARM64) di ruang pengguna Android via <code style="font-family: var(--font-mono); color: #fff;">PRoot</code> dan X11 server <code style="font-family: var(--font-mono); color: #fff;">libXlorie.so</code> (kompatibel Android 8.0+ ARM64 &amp; 16 KB page-size).<br>
             • <strong>Desktop Shell:</strong> Compositor &amp; window manager Rust mandiri (<code style="font-family: var(--font-mono); color: #fff;">x11rb</code> + <code style="font-family: var(--font-mono); color: #fff;">tiny-skia</code> + <code style="font-family: var(--font-mono); color: #fff;">fontdue</code>) dengan File Manager, minimize/maximize/resize jendela, Taskbar, pengaturan resolusi layar, dan 10 bahasa UI.<br>
-            • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.
+            • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.<br>
+            • <strong>Terminal AI Agent:</strong> Agen AI terminal otonom bawaan (<code style="font-family: var(--font-mono); color: #fff;">ai</code> / <code style="font-family: var(--font-mono); color: #fff;">velora-ai</code>) dengan 7 tool eksekusi mandiri, histori sesi lokal (<code style="font-family: var(--font-mono); color: #fff;">/session</code>, <code style="font-family: var(--font-mono); color: #fff;">/new</code>), dan perintah slash <code style="font-family: var(--font-mono); color: #fff;">/</code> (<code style="font-family: var(--font-mono); color: #fff;">/plan</code>, <code style="font-family: var(--font-mono); color: #fff;">/goal</code>, <code style="font-family: var(--font-mono); color: #fff;">/boost</code>, <code style="font-family: var(--font-mono); color: #fff;">/learn</code>, <code style="font-family: var(--font-mono); color: #fff;">/compact</code>).
           </div>
 
           <!-- Direct APK Install / Download Actions -->
@@ -101,7 +102,7 @@
                   </svg>
                   <span>Download &amp; Install APK</span>
                 </span>
-                <span class="btn-meta" id="velora-apk-meta">v51-rel41 · 1.51 GiB</span>
+                <span class="btn-meta" id="velora-apk-meta">v53-rel43 · 1.51 GiB</span>
               </a>
 
               <a
@@ -125,14 +126,14 @@
                 type="button"
                 id="velora-sha256-btn"
                 class="sha-copy-btn"
-                data-sha="6b7c42e2fdbea23e8d0c290f35e0b5dcf84c394ac7cc54ef4a33f969094271af"
+                data-sha="c94a687e5163e4c9bd3f695f97e3684272431f76f01204af031f1876fd77dca3"
                 title="Salin checksum SHA-256 APK"
               >
                 <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span id="velora-sha-label">SHA-256: 6b7c42e2...71af</span>
+                <span id="velora-sha-label">SHA-256: c94a687e...dca3</span>
               </button>
             </div>
           </div>
@@ -146,6 +147,7 @@
             <span class="tag">X11 / libXlorie</span>
             <span class="tag">AES-256-GCM</span>
             <span class="tag">Argon2id</span>
+            <span class="tag">Terminal AI Agent</span>
           </div>
         </div>
       </section>
