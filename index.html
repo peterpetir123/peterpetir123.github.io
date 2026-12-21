@@ -155,9 +155,77 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen3.5-4B DeepSeek-Distill (Q4_K_M) -->
+          <!-- Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
+            <div>
+              <div class="project-title-row">
+                <a href="https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc" target="_blank" rel="noopener noreferrer" class="project-link-header">
+                  <span class="project-name">Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K)</span>
+                </a>
+              </div>
+              <p class="card-desc">
+                <strong>Proof of Concept (PoC)</strong> model AI lokal ultra-ringan <strong>DeepSeek v4.1 Flash → Qwen3.5-2B</strong> (<code style="font-family: var(--font-mono); color: #fff;">Q6_K</code>, <strong>1.56 GB</strong>) yang dilatih ulang permanen lewat <strong>Reasoning-First SFT (6.000 baris selektif) + DPO + Safe NKC-Style Sparse Refinement (&lt; 0.2% bobot)</strong> — berjalan <strong>100% CPU-only (0 GPU)</strong> di laptop RAM 8 GB dengan kecepatan <strong>17–18 token/detik</strong> (~2.5–3× lebih cepat dari 4B), dilengkapi CLI Agent Rust dengan <strong>Web Search</strong> &amp; anti-loop berlapis.
+              </p>
+              <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
+                • <strong>Pipeline Training v3:</strong> Seleksi ketat dataset lama (buang baris tool-call kosong, tag <code style="font-family: var(--font-mono); color: #fff;">&lt;think&gt;</code> bocor, duplikat, &amp; jawaban kepanjangan) + ekspansi ke <strong>6.000 baris</strong> 6 pilar bernilai tinggi → QLoRA SFT <em>Reasoning-First</em> (<code style="font-family: var(--font-mono); color: #fff;">r=16, α=32</code>) → <strong>DPO</strong> (<code style="font-family: var(--font-mono); color: #fff;">LoRA r=8, β=0.1</code>) → penyuntingan bobot jarang bergaya NKC (<code style="font-family: var(--font-mono); color: #fff;">&lt; 0.2%</code> bobot dengan <em>rollback</em> otomatis) → <code style="font-family: var(--font-mono); color: #fff;">Q6_K</code>.<br>
+                • <strong>Uji Nyata Lokal (Intel i5 · RAM 7.6 GiB · 0 GPU):</strong> Generasi <strong>17.1–18.0 t/s</strong> pada <code style="font-family: var(--font-mono); color: #fff;">ctx=8192</code> (<code style="font-family: var(--font-mono); color: #fff;">threads=4</code>, KV <code style="font-family: var(--font-mono); color: #fff;">q8_0</code>); 0 <em>loop</em>, 0 <em>echo</em>, lulus soal <em>holdout</em> baru (diskon bertingkat 20% + 20% → <strong>36%</strong> dalam 6.3s), dan mendukung <strong>Web Search</strong> langsung dari terminal CLI.<br>
+                • <strong>Catatan Jujur &amp; Spesifikasi:</strong> Ideal untuk asisten cepat harian + pencarian web di <strong>RAM 8 GB (0 GPU)</strong>; untuk debugging kode multi-fungsi kompleks atau hitungan bertingkat, varian <strong>4B-Distill</strong> atau tool <code style="font-family: var(--font-mono); color: #fff;">run_python</code> tetap lebih akurat.
+              </div>
+
+              <!-- Tata Cara Pemasangan -->
+              <details class="install-guide">
+                <summary>Tata Cara Pemasangan (llama.cpp / Ollama)</summary>
+                <div class="install-guide-body">
+                  <div><strong>1. Unduh model GGUF Q6_K (1.56 GB) &amp; jalankan <code>llama-server</code> (CPU-only):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-2B-DeepSeek-Distill-DPO-NKC-Q6K-GGUF/resolve/main/Qwen3.5-2B-DeepSeek-Distill-DPO-NKC-v3-Q6_K.gguf
+
+llama-server -m Qwen3.5-2B-DeepSeek-Distill-DPO-NKC-v3-Q6_K.gguf \
+  --alias Qwen3.5-2B-NKC --host 127.0.0.1 --port 8081 \
+  --threads 4 --parallel 1 --ctx-size 8192 --jinja \
+  --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0</code></pre>
+                  <div><strong>2. Alternatif Cepat (Ollama):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen3.5-2B-DeepSeek-Distill-DPO-NKC-Q6K-GGUF/resolve/main/Modelfile
+ollama create qwen35-2b-nkc -f Modelfile
+ollama run qwen35-2b-nkc</code></pre>
+                </div>
+              </details>
+
+              <div class="project-actions">
+                <a
+                  href="https://huggingface.co/PeterPetir/Qwen3.5-2B-DeepSeek-Distill-DPO-NKC-Q6K-GGUF"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>Hugging Face</span>
+                  <span class="project-btn-meta">Model Q6_K 1.56 GB ↗</span>
+                </a>
+                <a
+                  href="https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-secondary"
+                >
+                  <span>GitHub</span>
+                  <span>CLI, PoC &amp; Tutorial ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Qwen3.5-2B Distill + DPO</span>
+              <span class="tag">NKC-Style (&lt;0.2%)</span>
+              <span class="tag">Q6_K · 1.56 GB</span>
+              <span class="tag">CPU-Only (0 GPU)</span>
+              <span class="tag">17–18 t/s</span>
+              <span class="tag">Web Search CLI</span>
+              <span class="tag">Context 8192</span>
+              <span class="tag">Min RAM 8 GB</span>
+            </div>
+          </div>
+
+          <!-- Qwen3.5-4B DeepSeek-Distill (Q4_K_M) -->
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored" target="_blank" rel="noopener noreferrer" class="project-link-header">
