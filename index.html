@@ -157,9 +157,71 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K) -->
+          <!-- Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
+            <div>
+              <div class="project-title-row">
+                <a href="https://github.com/peterpetir123/qwen4-35b-a3b-deepseek-distill-dpo" target="_blank" rel="noopener noreferrer" class="project-link-header">
+                  <span class="project-name">Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE)</span>
+                </a>
+              </div>
+              <p class="card-desc">
+                <strong>Proof of Concept (PoC)</strong> penyelarasan efisiensi &amp; ketuntasan pada model besar <strong>Qwen4-35B-A3B</strong> (~35B total parameter MoE, ~3B aktif/token) lewat <strong>Knowledge Distillation (1.408 baris emas dari DeepSeek v4.1 Flash) + QLoRA 4-bit (MoE-Safe) + DPO</strong> di <strong>Google Colab A100 40 GB</strong> — menghasilkan adapter LoRA super ringan (<strong>4.1 MB</strong>) yang menyelesaikan jawaban <strong>1.6× lebih cepat</strong> dan <strong>38.5% lebih hemat token</strong> tanpa menurunkan kecerdasan (<strong>10/10 tetap utuh</strong>).
+              </p>
+              <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
+                • <strong>Pipeline &amp; Tech Stack:</strong> Generate <strong>1.344</strong> data baru 100% bersih (0 tag bocor, 0 duplikat) via CPU gratis + 64 <em>Gold Anchors</em> → QLoRA 4-bit NF4 (<code style="font-family: var(--font-mono); color: #fff;">r=16, α=32</code> pada <code style="font-family: var(--font-mono); color: #fff;">q/k/v/o_proj</code>, <strong>Unsloth 2026.12.14</strong> + <strong>Transformers 5.27.1</strong>) → <strong>DPO</strong> (<code style="font-family: var(--font-mono); color: #fff;">TRL DPOTrainer</code>) langsung di atas 4-bit LoRA.<br>
+                • <strong>Benchmark Head-to-Head (A100 40 GB · 10 soal termasuk 3 <em>holdout</em> baru):</strong> Akurasi <strong>BEFORE 10/10 → AFTER 10/10</strong> (0% penurunan); total token turun <strong>1.131 → 696 tok (-38.5%)</strong> (di model asli 2 soal terpotong di 180 tok, di model modifikasi 10/10 tuntas); waktu adil soal 2–10 turun <strong>333.1s → 206.9s (1.6× lebih cepat)</strong>, 0 LaTeX mentah, 0 loop.<br>
+                • <strong>Spesifikasi Minimum:</strong> Inferensi butuh <strong>GPU ≥ 24 GB VRAM</strong> (Colab L4, RTX 3090/4090, A100) atau <strong>RAM ≥ 32 GB</strong> bila di-merge ke GGUF <code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code> (bukan untuk laptop RAM 8 GB).
+              </div>
+
+              <!-- Tata Cara Pemasangan -->
+              <details class="install-guide">
+                <summary>Cara Uji Cepat di Colab (L4 24 GB / A100)</summary>
+                <div class="install-guide-body">
+                  <div><strong>1. Install dependensi (Transformers &ge; 5.26 + PEFT + xgrammar):</strong></div>
+                  <pre><code>pip install -U "transformers&gt;=5.26.0" "huggingface-hub&gt;=1.32.0,&lt;2.0" accelerate peft bitsandbytes xgrammar</code></pre>
+                  <div><strong>2. Pasang Adapter LoRA (4.1 MB) di atas <code>Qwen/Qwen4-35B-A3B</code> 4-bit:</strong></div>
+                  <pre><code>from peft import PeftModel
+from transformers import AutoModelForImageTextToText, BitsAndBytesConfig
+# muat Qwen/Qwen4-35B-A3B 4-bit NF4, lalu:
+model = PeftModel.from_pretrained(base, "PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA")</code></pre>
+                </div>
+              </details>
+
+              <div class="project-actions">
+                <a
+                  href="https://huggingface.co/PeterPetir/Qwen4-35B-A3B-DeepSeek-Distill-DPO-LoRA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>Hugging Face</span>
+                  <span class="project-btn-meta">LoRA Adapter 4.1 MB ↗</span>
+                </a>
+                <a
+                  href="https://github.com/peterpetir123/qwen4-35b-a3b-deepseek-distill-dpo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-secondary"
+                >
+                  <span>GitHub</span>
+                  <span>Notebook, Benchmark &amp; PoC ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Qwen4-35B-A3B (MoE)</span>
+              <span class="tag">DeepSeek-Distill + DPO</span>
+              <span class="tag">QLoRA · 4.1 MB Adapter</span>
+              <span class="tag">10/10 Akurasi</span>
+              <span class="tag">-38.5% Token · 1.6× Lebih Cepat</span>
+              <span class="tag">Colab A100 / L4 24GB</span>
+            </div>
+          </div>
+
+          <!-- Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K) -->
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc" target="_blank" rel="noopener noreferrer" class="project-link-header">
