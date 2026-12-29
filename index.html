@@ -157,9 +157,75 @@
         <div class="section-label">Selected Works & Experiments</div>
         <div class="projects-grid">
 
-          <!-- Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE) -->
+          <!-- Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M) -->
           <div class="project-card project-card--new">
             <span class="badge-new-project">NEW PROJECT</span>
+            <div>
+              <div class="project-title-row">
+                <a href="https://github.com/peterpetir123/qwen2.5-coder-7b-onpolicy-dpo-verified" target="_blank" rel="noopener noreferrer" class="project-link-header">
+                  <span class="project-name">Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M)</span>
+                </a>
+              </div>
+              <p class="card-desc">
+                <strong>Proof of Concept (PoC)</strong> asisten coding lokal <strong>DeepSeek v4.1 Flash → Qwen2.5-Coder-7B</strong> (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, <strong>4.36 GiB</strong>) yang dilatih lewat <strong>True On-Policy DPO + Strict Python Assertion Verifier</strong> dan dipasangkan dengan <strong>CLI Agent Rust (<em>Test-Time Compute</em> <code style="font-family: var(--font-mono); color: #fff;">[auto-verify]</code>)</strong> — berjalan <strong>100% CPU-only (0 GPU)</strong> di laptop RAM 8 GB, melonjakkan skor uji nyata dari <strong>4/6 (66.7%) → 6/6 (100%)</strong> hingga mendekati <strong>~85–90%</strong> pengalaman coding harian model 35B dalam ukuran <strong>7.6× lebih kecil</strong>.
+              </p>
+              <div class="card-desc" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.05rem;">
+                • <strong>Pipeline Training v3 (Colab T4):</strong> Bank <strong>250 soal</strong> lintas 5 domain (<code style="font-family: var(--font-mono); color: #fff;">physics_3d</code>, <code style="font-family: var(--font-mono); color: #fff;">debug_traceback</code>, <code style="font-family: var(--font-mono); color: #fff;">algo_ds</code>, <code style="font-family: var(--font-mono); color: #fff;">data_sql_api</code>, <code style="font-family: var(--font-mono); color: #fff;">tool_calling</code>) dengan <em>Strict Assertion Verifier</em> → tangkap kegagalan asli 7B sebagai <em>on-policy rejected</em> → guru <strong>DeepSeek v4.1 Flash</strong> retry otomatis hingga 100% lolos → QLoRA 4-bit (<code style="font-family: var(--font-mono); color: #fff;">r=16, α=32</code>, 196 matriks) Replay-SFT + <strong>TRL DPOTrainer</strong> (<code style="font-family: var(--font-mono); color: #fff;">β=0.1</code>) → merge per-shard 16-bit → <code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>.<br>
+                • <strong>Benchmark Nyata Lokal (Intel i5-1135G7 · RAM 7.6 GiB · 0 GPU):</strong> <strong>v1 (2/4 · 50%, animasi 3D crash Frame 1) → v2 (4/6 · 66.7%, fisika terbalik) → v3 tunggal (4/6 · 66.7%, 3D 0 crash &amp; rumus fisika benar) → v3 + CLI Agent Rust (6/6 · 100%)</strong> — lengkap dengan eksekusi tool <code style="font-family: var(--font-mono); color: #fff;">list_dir</code> nyata, <code style="font-family: var(--font-mono); color: #fff;">sqlite3</code>, dan auto-verifikasi kode Python 0 error.<br>
+                • <strong>Spesifikasi &amp; Catatan Jujur:</strong> Berjalan nyaman di <strong>RAM ≥ 8 GB (0 GPU, <code style="font-family: var(--font-mono); color: #fff;">ctx=4096</code>, KV <code style="font-family: var(--font-mono); color: #fff;">q8_0</code>)</strong> untuk coding harian, debugging, SQL, dan simulasi 3D; untuk algoritma berat atau arsitektur <em>multi-file</em> besar, model 35B MoE tetap unggul.
+              </div>
+
+              <!-- Tata Cara Pemasangan -->
+              <details class="install-guide">
+                <summary>Cara Pakai (llama.cpp + CLI Agent Rust / Ollama)</summary>
+                <div class="install-guide-body">
+                  <div><strong>1. Unduh model GGUF Q4_K_M (4.36 GiB) &amp; jalankan <code>llama-server</code> (100% CPU-Only):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen2.5-Coder-7B-v3-OnPolicy-DPO-Verified-GGUF/resolve/main/Qwen2.5-Coder-7B-v3-OnPolicy-DPO-Q4_K_M.gguf
+
+llama-server -m Qwen2.5-Coder-7B-v3-OnPolicy-DPO-Q4_K_M.gguf \
+  --alias Qwen2.5-Coder-7B --host 127.0.0.1 --port 8081 \
+  --threads 4 --parallel 1 --ctx-size 4096 --jinja \
+  --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0</code></pre>
+                  <div><strong>2. Alternatif Cepat (Ollama):</strong></div>
+                  <pre><code>wget -c https://huggingface.co/PeterPetir/Qwen2.5-Coder-7B-v3-OnPolicy-DPO-Verified-GGUF/resolve/main/Modelfile
+ollama create qwen25-coder-7b-v3 -f Modelfile
+ollama run qwen25-coder-7b-v3</code></pre>
+                </div>
+              </details>
+
+              <div class="project-actions">
+                <a
+                  href="https://huggingface.co/PeterPetir/Qwen2.5-Coder-7B-v3-OnPolicy-DPO-Verified-GGUF"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>Hugging Face</span>
+                  <span class="project-btn-meta">GGUF Q4_K_M 4.36 GiB ↗</span>
+                </a>
+                <a
+                  href="https://github.com/peterpetir123/qwen2.5-coder-7b-onpolicy-dpo-verified"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-secondary"
+                >
+                  <span>GitHub</span>
+                  <span>CLI, PoC &amp; Tutorial ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Qwen2.5-Coder-7B</span>
+              <span class="tag">On-Policy DPO</span>
+              <span class="tag">Assertion Verifier</span>
+              <span class="tag">Test-Time Compute</span>
+              <span class="tag">GGUF Q4_K_M · 4.36 GiB</span>
+              <span class="tag">6/6 PoC · 100% CPU-Only</span>
+            </div>
+          </div>
+
+          <!-- Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE) -->
+          <div class="project-card">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen4-35b-a3b-deepseek-distill-dpo" target="_blank" rel="noopener noreferrer" class="project-link-header">
