@@ -83,22 +83,28 @@
       <!-- Flagship Project -->
       <section>
         <div class="section-label rv">The Flagship · Privacy & Systems</div>
-        <div class="flagship-card rv drop" style="--d: .08s;">
+        <div class="flagship-card rv drop" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail Velora OS">
           <div class="card-top">
             <h2 class="card-title">Velora OS</h2>
             <span class="badge-flagship rv thump" style="--d: .22s;" id="velora-version-badge">IN ACTIVE DEVELOPMENT · v53-rel43</span>
           </div>
-          <div class="flagship-body">
-            <div class="flagship-copy">
-              <p class="card-desc">
-                Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi, dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
-              </p>
-              <div class="card-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0;">
-                • <strong>Core &amp; Runtime:</strong> Rootfs Debian 13 (Trixie ARM64) di ruang pengguna Android via <code style="font-family: var(--font-mono); color: #fff;">PRoot</code> dan X11 server <code style="font-family: var(--font-mono); color: #fff;">libXlorie.so</code> (kompatibel Android 8.0+ ARM64 &amp; 16 KB page-size).<br>
-                • <strong>Desktop Shell:</strong> Compositor &amp; window manager Rust mandiri (<code style="font-family: var(--font-mono); color: #fff;">x11rb</code> + <code style="font-family: var(--font-mono); color: #fff;">tiny-skia</code> + <code style="font-family: var(--font-mono); color: #fff;">fontdue</code>) dengan File Manager, minimize/maximize/resize jendela, Taskbar, pengaturan resolusi layar, dan 10 bahasa UI.<br>
-                • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.<br>
-                • <strong>Terminal AI Agent:</strong> Agen AI terminal otonom bawaan (<code style="font-family: var(--font-mono); color: #fff;">ai</code> / <code style="font-family: var(--font-mono); color: #fff;">velora-ai</code>) dengan 7 tool eksekusi mandiri, histori sesi lokal (<code style="font-family: var(--font-mono); color: #fff;">/session</code>, <code style="font-family: var(--font-mono); color: #fff;">/new</code>), dan perintah slash <code style="font-family: var(--font-mono); color: #fff;">/</code> (<code style="font-family: var(--font-mono); color: #fff;">/plan</code>, <code style="font-family: var(--font-mono); color: #fff;">/goal</code>, <code style="font-family: var(--font-mono); color: #fff;">/boost</code>, <code style="font-family: var(--font-mono); color: #fff;">/learn</code>, <code style="font-family: var(--font-mono); color: #fff;">/compact</code>).
-              </div>
+          <p class="card-summary">
+            Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi (AES-256-GCM + Argon2id), dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root).
+          </p>
+          <div class="card-footer-hint">
+            <span>Android 8.0+ ARM64 · Rust Shell · Zero-Root</span>
+            <span class="hint-action">Detail &amp; Download APK →</span>
+          </div>
+
+          <div class="project-detail" hidden>
+            <p class="card-desc">
+              Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi, dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
+            </p>
+            <div class="card-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              • <strong>Core &amp; Runtime:</strong> Rootfs Debian 13 (Trixie ARM64) di ruang pengguna Android via <code style="font-family: var(--font-mono); color: #fff;">PRoot</code> dan X11 server <code style="font-family: var(--font-mono); color: #fff;">libXlorie.so</code> (kompatibel Android 8.0+ ARM64 &amp; 16 KB page-size).<br>
+              • <strong>Desktop Shell:</strong> Compositor &amp; window manager Rust mandiri (<code style="font-family: var(--font-mono); color: #fff;">x11rb</code> + <code style="font-family: var(--font-mono); color: #fff;">tiny-skia</code> + <code style="font-family: var(--font-mono); color: #fff;">fontdue</code>) dengan File Manager, minimize/maximize/resize jendela, Taskbar, pengaturan resolusi layar, dan 10 bahasa UI.<br>
+              • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.<br>
+              • <strong>Terminal AI Agent:</strong> Agen AI terminal otonom bawaan (<code style="font-family: var(--font-mono); color: #fff;">ai</code> / <code style="font-family: var(--font-mono); color: #fff;">velora-ai</code>) dengan 7 tool eksekusi mandiri, histori sesi lokal (<code style="font-family: var(--font-mono); color: #fff;">/session</code>, <code style="font-family: var(--font-mono); color: #fff;">/new</code>), dan perintah slash <code style="font-family: var(--font-mono); color: #fff;">/</code> (<code style="font-family: var(--font-mono); color: #fff;">/plan</code>, <code style="font-family: var(--font-mono); color: #fff;">/goal</code>, <code style="font-family: var(--font-mono); color: #fff;">/boost</code>, <code style="font-family: var(--font-mono); color: #fff;">/learn</code>, <code style="font-family: var(--font-mono); color: #fff;">/compact</code>).
             </div>
 
             <!-- Direct APK Install / Download Actions -->
@@ -154,18 +160,18 @@
                 </button>
               </div>
             </div>
-          </div>
 
-          <div class="tech-tags">
-            <span class="tag">Rust</span>
-            <span class="tag">Android 8.0+ (ARM64)</span>
-            <span class="tag">16 KB Page-Size</span>
-            <span class="tag">Debian 13 ARM64</span>
-            <span class="tag">PRoot Userspace</span>
-            <span class="tag">X11 / libXlorie</span>
-            <span class="tag">AES-256-GCM</span>
-            <span class="tag">Argon2id</span>
-            <span class="tag">Terminal AI Agent</span>
+            <div class="tech-tags">
+              <span class="tag">Rust</span>
+              <span class="tag">Android 8.0+ (ARM64)</span>
+              <span class="tag">16 KB Page-Size</span>
+              <span class="tag">Debian 13 ARM64</span>
+              <span class="tag">PRoot Userspace</span>
+              <span class="tag">X11 / libXlorie</span>
+              <span class="tag">AES-256-GCM</span>
+              <span class="tag">Argon2id</span>
+              <span class="tag">Terminal AI Agent</span>
+            </div>
           </div>
         </div>
       </section>
@@ -176,14 +182,20 @@
         <div class="projects-grid">
 
           <!-- Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M) -->
-          <div class="project-card project-card--new rv drop">
+          <div class="project-card project-card--new rv drop" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen2.5-Coder-7B v3">
             <span class="badge-new-project rv slap" style="--d: .18s;">NEW PROJECT</span>
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen2.5-coder-7b-onpolicy-dpo-verified" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M)</span>
-                </a>
-              </div>
+            <div class="project-title-row">
+              <span class="project-name">Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M)</span>
+            </div>
+            <p class="card-summary">
+              Asisten coding lokal 4.36 GiB (100% CPU-only RAM 8 GB) hasil True On-Policy DPO + CLI Agent Rust [auto-verify] — skor uji naik dari 4/6 (66.7%) menjadi 6/6 (100%).
+            </p>
+            <div class="card-footer-hint">
+              <span>4.36 GiB · 100% CPU-Only · 6/6 PoC</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 <strong>Proof of Concept (PoC)</strong> asisten coding lokal <strong>DeepSeek v4.1 Flash → Qwen2.5-Coder-7B</strong> (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, <strong>4.36 GiB</strong>) yang dilatih lewat <strong>True On-Policy DPO + Strict Python Assertion Verifier</strong> dan dipasangkan dengan <strong>CLI Agent Rust (<em>Test-Time Compute</em> <code style="font-family: var(--font-mono); color: #fff;">[auto-verify]</code>)</strong> — berjalan <strong>100% CPU-only (0 GPU)</strong> di laptop RAM 8 GB, melonjakkan skor uji nyata dari <strong>4/6 (66.7%) → 6/6 (100%)</strong> hingga mendekati <strong>~85–90%</strong> pengalaman coding harian model 35B dalam ukuran <strong>7.6× lebih kecil</strong>.
               </p>
@@ -231,25 +243,31 @@ ollama run qwen25-coder-7b-v3</code></pre>
                   <span>CLI, PoC &amp; Tutorial ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Qwen2.5-Coder-7B</span>
-              <span class="tag">On-Policy DPO</span>
-              <span class="tag">Assertion Verifier</span>
-              <span class="tag">Test-Time Compute</span>
-              <span class="tag">GGUF Q4_K_M · 4.36 GiB</span>
-              <span class="tag">6/6 PoC · 100% CPU-Only</span>
+              <div class="tech-tags">
+                <span class="tag">Qwen2.5-Coder-7B</span>
+                <span class="tag">On-Policy DPO</span>
+                <span class="tag">Assertion Verifier</span>
+                <span class="tag">Test-Time Compute</span>
+                <span class="tag">GGUF Q4_K_M · 4.36 GiB</span>
+                <span class="tag">6/6 PoC · 100% CPU-Only</span>
+              </div>
             </div>
           </div>
 
           <!-- Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE) -->
-          <div class="project-card rv from-l">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen4-35b-a3b-deepseek-distill-dpo" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen4-35B-A3B DeepSeek v4.1 Flash Distill + DPO (LoRA · MoE)</span>
-                </a>
-              </div>
+          <div class="project-card rv from-l" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen4-35B-A3B">
+            <div class="project-title-row">
+              <span class="project-name">Qwen4-35B-A3B DeepSeek v4.1 Flash Distill + DPO (LoRA · MoE)</span>
+            </div>
+            <p class="card-summary">
+              Distilasi + DPO pada model MoE 35B menghasilkan LoRA 4.1 MB dan GGUF 33.59 GiB yang 1.6× lebih cepat dan 38.5% lebih hemat token dengan akurasi 10/10 utuh.
+            </p>
+            <div class="card-footer-hint">
+              <span>MoE 35B · 1.6× Lebih Cepat</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 <strong>Proof of Concept (PoC)</strong> penyelarasan efisiensi &amp; ketuntasan pada model besar <strong>Qwen4-35B-A3B</strong> (~35B total parameter MoE, ~3B aktif/token) lewat <strong>Knowledge Distillation (1.408 baris emas dari DeepSeek v4.1 Flash) + QLoRA 4-bit (MoE-Safe) + DPO</strong> di <strong>Google Colab A100 40 GB</strong> — menghasilkan adapter LoRA super ringan (<strong>4.1 MB</strong>) yang menyelesaikan jawaban <strong>1.6× lebih cepat</strong> dan <strong>38.5% lebih hemat token</strong> tanpa menurunkan kecerdasan (<strong>10/10 tetap utuh</strong>).
               </p>
@@ -296,25 +314,31 @@ model = PeftModel.from_pretrained(base, "PeterPetir/Qwen4-35B-A3B-DeepSeek-Disti
                   <span>LoRA, Benchmark &amp; PoC ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Qwen4-35B-A3B (MoE)</span>
-              <span class="tag">DeepSeek v4.1 Flash + DPO</span>
-              <span class="tag">GGUF Q4_K_M · 33.59 GiB</span>
-              <span class="tag">LoRA · 4.1 MB</span>
-              <span class="tag">10/10 Akurasi</span>
-              <span class="tag">-38.5% Token · 1.6× Lebih Cepat</span>
+              <div class="tech-tags">
+                <span class="tag">Qwen4-35B-A3B (MoE)</span>
+                <span class="tag">DeepSeek v4.1 Flash + DPO</span>
+                <span class="tag">GGUF Q4_K_M · 33.59 GiB</span>
+                <span class="tag">LoRA · 4.1 MB</span>
+                <span class="tag">10/10 Akurasi</span>
+                <span class="tag">-38.5% Token · 1.6× Lebih Cepat</span>
+              </div>
             </div>
           </div>
 
           <!-- Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K) -->
-          <div class="project-card rv from-r" style="--d: .08s;">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K)</span>
-                </a>
-              </div>
+          <div class="project-card rv from-r" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen3.5-2B DeepSeek-Distill">
+            <div class="project-title-row">
+              <span class="project-name">Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K)</span>
+            </div>
+            <p class="card-summary">
+              Model lokal ultra-ringan 1.56 GB (17–18 t/s di CPU-only RAM 8 GB) lewat Reasoning-First SFT + DPO + NKC-Style Sparse Refinement dengan CLI Agent Web Search.
+            </p>
+            <div class="card-footer-hint">
+              <span>1.56 GB · 17–18 t/s CPU-Only</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 <strong>Proof of Concept (PoC)</strong> model AI lokal ultra-ringan <strong>DeepSeek v4.1 Flash → Qwen3.5-2B</strong> (<code style="font-family: var(--font-mono); color: #fff;">Q6_K</code>, <strong>1.56 GB</strong>) yang dilatih ulang permanen lewat <strong>Reasoning-First SFT (6.000 baris selektif) + DPO + Safe NKC-Style Sparse Refinement (&lt; 0.2% bobot)</strong> — berjalan <strong>100% CPU-only (0 GPU)</strong> di laptop RAM 8 GB dengan kecepatan <strong>17–18 token/detik</strong> (~2.5–3× lebih cepat dari 4B), dilengkapi CLI Agent Rust dengan <strong>Web Search</strong> &amp; anti-loop berlapis.
               </p>
@@ -362,27 +386,33 @@ ollama run qwen35-2b-nkc</code></pre>
                   <span>CLI, PoC &amp; Tutorial ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Qwen3.5-2B Distill + DPO</span>
-              <span class="tag">NKC-Style (&lt;0.2%)</span>
-              <span class="tag">Q6_K · 1.56 GB</span>
-              <span class="tag">CPU-Only (0 GPU)</span>
-              <span class="tag">17–18 t/s</span>
-              <span class="tag">Web Search CLI</span>
-              <span class="tag">Context 8192</span>
-              <span class="tag">Min RAM 8 GB</span>
+              <div class="tech-tags">
+                <span class="tag">Qwen3.5-2B Distill + DPO</span>
+                <span class="tag">NKC-Style (&lt;0.2%)</span>
+                <span class="tag">Q6_K · 1.56 GB</span>
+                <span class="tag">CPU-Only (0 GPU)</span>
+                <span class="tag">17–18 t/s</span>
+                <span class="tag">Web Search CLI</span>
+                <span class="tag">Context 8192</span>
+                <span class="tag">Min RAM 8 GB</span>
+              </div>
             </div>
           </div>
 
           <!-- Qwen3.5-4B DeepSeek-Distill (Q4_K_M) -->
-          <div class="project-card rv from-l">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-4B DeepSeek-Distill (Q4_K_M)</span>
-                </a>
-              </div>
+          <div class="project-card rv from-l" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen3.5-4B DeepSeek-Distill">
+            <div class="project-title-row">
+              <span class="project-name">Qwen3.5-4B DeepSeek-Distill (Q4_K_M)</span>
+            </div>
+            <p class="card-summary">
+              Distilasi pengetahuan DeepSeek v4.1 Flash ke Qwen3.5-4B (2.61 GiB imatrix Q4_K_M, 100% CPU-only RAM 8 GB) dengan Native Tool Calling 100% utuh dan 10.19 t/s.
+            </p>
+            <div class="card-footer-hint">
+              <span>2.61 GiB · Native Tool Calling</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 <strong>Proof of Concept (PoC)</strong> distilasi pengetahuan <strong>DeepSeek v4.1 Flash → Qwen3.5-4B</strong> (<code style="font-family: var(--font-mono); color: #fff;">imatrix Q4_K_M</code>, <strong>2.61 GiB</strong>) untuk laptop <strong>RAM 8 GB · 0 GPU (100% CPU-only)</strong> — lebih bersih tanpa LaTeX mentah, coding lebih ringkas, bahasa Indonesia lebih terstruktur, dan <strong>Native Tool Calling 100% utuh</strong> tanpa kebocoran tag.
               </p>
@@ -430,27 +460,33 @@ OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run qwen3.5-4b-deepsee
                   <span>Pipeline, Benchmark &amp; Install ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">DeepSeek → Qwen3.5-4B Distill</span>
-              <span class="tag">imatrix Q4_K_M</span>
-              <span class="tag">2.61 GiB</span>
-              <span class="tag">CPU-Only (0 GPU)</span>
-              <span class="tag">10.19 t/s · pp 45.9 t/s</span>
-              <span class="tag">Context 8192</span>
-              <span class="tag">Native Tool Calling</span>
-              <span class="tag">Min RAM 8 GB</span>
+              <div class="tech-tags">
+                <span class="tag">DeepSeek → Qwen3.5-4B Distill</span>
+                <span class="tag">imatrix Q4_K_M</span>
+                <span class="tag">2.61 GiB</span>
+                <span class="tag">CPU-Only (0 GPU)</span>
+                <span class="tag">10.19 t/s · pp 45.9 t/s</span>
+                <span class="tag">Context 8192</span>
+                <span class="tag">Native Tool Calling</span>
+                <span class="tag">Min RAM 8 GB</span>
+              </div>
             </div>
           </div>
 
           <!-- Qwen3.5-4B Uncensored Local Agent (Q4_K_M) -->
-          <div class="project-card rv from-r" style="--d: .08s;">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen3.5-4b-local-agent" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-4B Uncensored Local Agent (Q4_K_M)</span>
-                </a>
-              </div>
+          <div class="project-card rv from-r" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen3.5-4B Uncensored Local Agent">
+            <div class="project-title-row">
+              <span class="project-name">Qwen3.5-4B Uncensored Local Agent (Q4_K_M)</span>
+            </div>
+            <p class="card-summary">
+              AI lokal 2.51 GiB + harness terminal Rust (2.1 MB) dengan Context 8192, 3 tool sandbox aman, dan 3 lapis Anti-Loop — 3×–4.5× lebih cepat dari 9B di CPU-only.
+            </p>
+            <div class="card-footer-hint">
+              <span>2.51 GiB · Rust CLI · Benchmark</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 AI lokal <strong>100% CPU-only (0 GPU, kompatibel laptop RAM 8 GB)</strong> berbasis <strong>Qwen3.5-4B Uncensored (<code style="font-family: var(--font-mono); color: #fff;">Q4_K_M</code>, 2.51 GiB)</strong> dengan harness terminal Rust (2.1 MB) — hadir dengan <strong>Context Window 8192</strong>, <strong>Native Tool Calling</strong> aman, <strong>3 lapis Anti-Loop</strong>, dan output ASCII math bebas LaTeX.
               </p>
@@ -543,27 +579,33 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
                   <span>Code &amp; Install Guide ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Qwen3.5-4B Uncensored (Q4_K_M)</span>
-              <span class="tag">2.51 GiB</span>
-              <span class="tag">CPU-Only (0 GPU)</span>
-              <span class="tag">Context 8192</span>
-              <span class="tag">Native Tool Calling</span>
-              <span class="tag">3-Layer Anti-Loop</span>
-              <span class="tag">Rust CLI</span>
-              <span class="tag">Min RAM 8 GB</span>
+              <div class="tech-tags">
+                <span class="tag">Qwen3.5-4B Uncensored (Q4_K_M)</span>
+                <span class="tag">2.51 GiB</span>
+                <span class="tag">CPU-Only (0 GPU)</span>
+                <span class="tag">Context 8192</span>
+                <span class="tag">Native Tool Calling</span>
+                <span class="tag">3-Layer Anti-Loop</span>
+                <span class="tag">Rust CLI</span>
+                <span class="tag">Min RAM 8 GB</span>
+              </div>
             </div>
           </div>
 
           <!-- HAFS — Harness Agent Factory & Skill -->
-          <div class="project-card rv from-l">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/hafs" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">HAFS — Harness Agent Factory &amp; Skill</span>
-                </a>
-              </div>
+          <div class="project-card rv from-l" data-modal-card tabindex="0" role="button" aria-label="Buka detail HAFS">
+            <div class="project-title-row">
+              <span class="project-name">HAFS — Harness Agent Factory &amp; Skill</span>
+            </div>
+            <p class="card-summary">
+              Platform terminal, Skill &amp; MCP Server untuk merancang dan menguji harness agent deklaratif (YAML) lengkap dengan sandbox bubblewrap, replay offline, dan Promotion Gate.
+            </p>
+            <div class="card-footer-hint">
+              <span>Python 3.11+ · MCP Server · 48/48 Test</span>
+              <span class="hint-action">Detail &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Platform terminal sekaligus <strong>Skill &amp; MCP Server</strong> agar developer maupun AI agent lain (OpenCode, Claude Code, Antigravity, Hermes, Cursor) bisa merancang, menguji, dan membangun <strong>harness agent deklaratif (YAML)</strong> mereka sendiri dari nol — gratis di fase <code style="font-family: var(--font-mono); color: #fff;">dev</code> lokal sebelum promosi ke <code style="font-family: var(--font-mono); color: #fff;">prod</code> (BYOK).
               </p>
@@ -592,27 +634,33 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
                   <span>Pasang ke Agent ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Python 3.11+</span>
-              <span class="tag">MCP Server (stdio)</span>
-              <span class="tag">Agent Skill (SKILL.md)</span>
-              <span class="tag">Modes (plan/build/orkes)</span>
-              <span class="tag">Sub-Agents</span>
-              <span class="tag">Bubblewrap Sandbox</span>
-              <span class="tag">Offline Replay</span>
-              <span class="tag">Promotion Gate</span>
+              <div class="tech-tags">
+                <span class="tag">Python 3.11+</span>
+                <span class="tag">MCP Server (stdio)</span>
+                <span class="tag">Agent Skill (SKILL.md)</span>
+                <span class="tag">Modes (plan/build/orkes)</span>
+                <span class="tag">Sub-Agents</span>
+                <span class="tag">Bubblewrap Sandbox</span>
+                <span class="tag">Offline Replay</span>
+                <span class="tag">Promotion Gate</span>
+              </div>
             </div>
           </div>
 
           <!-- Qwen3.5-9B Shrunk + Extra Engine -->
-          <div class="project-card rv from-r" style="--d: .08s;">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/qwen3.5-local-lab" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Qwen3.5-9B Shrunk + Extra Engine</span>
-                </a>
-              </div>
+          <div class="project-card rv from-r" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail Qwen3.5-9B Shrunk + Extra Engine">
+            <div class="project-title-row">
+              <span class="project-name">Qwen3.5-9B Shrunk + Extra Engine</span>
+            </div>
+            <p class="card-summary">
+              Bedah biner GGUF memangkas Qwen3.5-9B dari 4.60 GiB → 3.49 GiB (CPU-only RAM 7.6 GiB) dan Extra Engine v3 Verifier mendongkrak akurasi Python dari 0% → 90.0% (27/30).
+            </p>
+            <div class="card-footer-hint">
+              <span>3.49 GiB · 90% (27/30) · Benchmark</span>
+              <span class="hint-action">Detail, HF &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Bedah biner GGUF dan mesin penalaran lokal <strong>100% CPU-only (0 GPU, RAM 7.6 GiB)</strong> untuk model <strong>Qwen3.5-9B Uncensored</strong> — memangkas ukuran model dari <strong>4.60 GiB → 3.49 GiB</strong> tanpa merusak 32 layer berpikirnya, sekaligus mendongkrak akurasi coding Python dari <strong>0% polos → 90.0% (27/30 soal)</strong>.
               </p>
@@ -709,97 +757,147 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
                   <span>Code &amp; Benchmark ↗</span>
                 </a>
               </div>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">GGUF Surgery</span>
-              <span class="tag">libggml / C API</span>
-              <span class="tag">Qwen3.5-9B (3.49 GiB)</span>
-              <span class="tag">Uncensored</span>
-              <span class="tag">CPU-Only (0 GPU)</span>
-              <span class="tag">Python Verifier</span>
-              <span class="tag">90% (27/30)</span>
+              <div class="tech-tags">
+                <span class="tag">GGUF Surgery</span>
+                <span class="tag">libggml / C API</span>
+                <span class="tag">Qwen3.5-9B (3.49 GiB)</span>
+                <span class="tag">Uncensored</span>
+                <span class="tag">CPU-Only (0 GPU)</span>
+                <span class="tag">Python Verifier</span>
+                <span class="tag">90% (27/30)</span>
+              </div>
             </div>
           </div>
 
           <!-- Quorix AI -->
-          <div class="project-card rv from-l">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/quorix-ai" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">Quorix AI</span>
-                </a>
-                <span class="badge-coming-soon">STILL IN DEVELOPMENT</span>
-              </div>
+          <div class="project-card rv from-l" data-modal-card tabindex="0" role="button" aria-label="Buka detail Quorix AI">
+            <div class="project-title-row">
+              <span class="project-name">Quorix AI</span>
+              <span class="badge-coming-soon">STILL IN DEVELOPMENT</span>
+            </div>
+            <p class="card-summary">
+              Jaringan inference AI serverless milik komunitas di atas opBNB Mainnet (berbasis keluarga model Qwen) dengan verifikasi kuorum on-chain.
+            </p>
+            <div class="card-footer-hint">
+              <span>opBNB Mainnet · Solidity · Qwen</span>
+              <span class="hint-action">Detail &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Jaringan inference AI serverless milik komunitas di atas opBNB Mainnet (berbasis keluarga model Qwen). Node komunitas mengeksekusi model secara lokal sementara smart contract memverifikasi kuorum output dan mendistribusikan reward.
               </p>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">opBNB Mainnet</span>
-              <span class="tag">Solidity</span>
-              <span class="tag">Decentralized AI</span>
-              <span class="tag">Inference Quorum</span>
-              <span class="tag">Qwen</span>
+              <div class="project-actions">
+                <a
+                  href="https://github.com/peterpetir123/quorix-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>GitHub</span>
+                  <span class="project-btn-meta">Smart Contract &amp; Docs ↗</span>
+                </a>
+              </div>
+              <div class="tech-tags">
+                <span class="tag">opBNB Mainnet</span>
+                <span class="tag">Solidity</span>
+                <span class="tag">Decentralized AI</span>
+                <span class="tag">Inference Quorum</span>
+                <span class="tag">Qwen</span>
+              </div>
             </div>
           </div>
 
           <!-- CraftChain SMP -->
-          <div class="project-card rv from-r" style="--d: .08s;">
-            <div>
-              <div class="project-title-row">
-                <span class="project-name">CraftChain SMP</span>
-                <span class="badge-coming-soon">COMING SOON</span>
-              </div>
+          <div class="project-card rv from-r" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail CraftChain SMP">
+            <div class="project-title-row">
+              <span class="project-name">CraftChain SMP</span>
+              <span class="badge-coming-soon">COMING SOON</span>
+            </div>
+            <p class="card-summary">
+              Infrastruktur ekonomi token GameFi berbasis Solana SVM untuk server Minecraft SMP vanilla yang menghubungkan aktivitas in-game ke transaksi on-chain.
+            </p>
+            <div class="card-footer-hint">
+              <span>Solana SVM · Minecraft SMP</span>
+              <span class="hint-action">Lihat detail →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Infrastruktur ekonomi token GameFi berbasis Solana SVM untuk server Minecraft SMP vanilla. Menghubungkan aktivitas in-game player ke transaksi on-chain terverifikasi.
               </p>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Solana SVM</span>
-              <span class="tag">SPL Token</span>
-              <span class="tag">Minecraft SMP</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Node.js API</span>
+              <div class="tech-tags">
+                <span class="tag">Solana SVM</span>
+                <span class="tag">SPL Token</span>
+                <span class="tag">Minecraft SMP</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">Node.js API</span>
+              </div>
             </div>
           </div>
 
           <!-- FlyBrain 3D -->
-          <div class="project-card rv from-l">
-            <div>
-              <div class="project-title-row">
-                <a href="https://github.com/peterpetir123/flybrain3d" target="_blank" rel="noopener noreferrer" class="project-link-header">
-                  <span class="project-name">FlyBrain 3D</span>
-                </a>
-                <span class="arrow-icon">↗</span>
-              </div>
+          <div class="project-card rv from-l" data-modal-card tabindex="0" role="button" aria-label="Buka detail FlyBrain 3D">
+            <div class="project-title-row">
+              <span class="project-name">FlyBrain 3D</span>
+              <span class="arrow-icon">↗</span>
+            </div>
+            <p class="card-summary">
+              Viewer 3D interaktif connectome saraf lalat buah (<em>Drosophila melanogaster</em>) untuk memetakan sirkuit neuron biologis ke simulasi agent logika.
+            </p>
+            <div class="card-footer-hint">
+              <span>Three.js · WebGL · Connectome</span>
+              <span class="hint-action">Detail &amp; GitHub →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Viewer 3D interaktif connectome saraf lalat buah (<em>Drosophila melanogaster</em>). Eksperimen memetakan sirkuit neuron biologis ke simulasi agent logika.
               </p>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Three.js</span>
-              <span class="tag">WebGL</span>
-              <span class="tag">Biological Connectome</span>
-              <span class="tag">Interactive 3D</span>
+              <div class="project-actions">
+                <a
+                  href="https://github.com/peterpetir123/flybrain3d"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-btn-primary"
+                >
+                  <span>GitHub</span>
+                  <span class="project-btn-meta">Source Code ↗</span>
+                </a>
+              </div>
+              <div class="tech-tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">WebGL</span>
+                <span class="tag">Biological Connectome</span>
+                <span class="tag">Interactive 3D</span>
+              </div>
             </div>
           </div>
 
           <!-- Agent Tooling & MCP -->
-          <div class="project-card rv from-r" style="--d: .08s;">
-            <div>
-              <div class="project-title-row">
-                <span class="project-name">Autonomous Agent Tooling (MCP)</span>
-                <span class="tag" style="border: none; padding: 0;">AI Infra</span>
-              </div>
+          <div class="project-card rv from-r" style="--d: .08s;" data-modal-card tabindex="0" role="button" aria-label="Buka detail Autonomous Agent Tooling">
+            <div class="project-title-row">
+              <span class="project-name">Autonomous Agent Tooling (MCP)</span>
+              <span class="tag" style="border: none; padding: 0;">AI Infra</span>
+            </div>
+            <p class="card-summary">
+              Peralatan kustom berbasis Model Context Protocol (MCP) untuk menghubungkan agen AI otonom ke metrik media sosial real-time dan pipeline multi-agent.
+            </p>
+            <div class="card-footer-hint">
+              <span>MCP · Multi-Agent · TypeScript</span>
+              <span class="hint-action">Lihat detail →</span>
+            </div>
+
+            <div class="project-detail" hidden>
               <p class="card-desc">
                 Peralatan kustom berbasis Model Context Protocol (MCP) untuk menghubungkan agen AI otonom ke metrik media sosial real-time, API data eksternal, dan pipeline eksekusi multi-agent.
               </p>
-            </div>
-            <div class="tech-tags">
-              <span class="tag">Model Context Protocol</span>
-              <span class="tag">Multi-Agent Orchestration</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">Tool Engineering</span>
+              <div class="tech-tags">
+                <span class="tag">Model Context Protocol</span>
+                <span class="tag">Multi-Agent Orchestration</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Tool Engineering</span>
+              </div>
             </div>
           </div>
 
@@ -852,6 +950,106 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
       </div>
     </footer>
   </div>
+
+  <!-- Project Detail Modal -->
+  <dialog id="project-modal" class="detail-modal" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div class="modal-header-main">
+        <div class="modal-badge-slot" id="modal-badge-slot"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+      </div>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+    // Project detail modal (moves real .project-detail node so IDs & live listeners stay intact)
+    (function () {
+      var dialog = document.getElementById('project-modal');
+      var modalTitle = document.getElementById('modal-title');
+      var modalBadgeSlot = document.getElementById('modal-badge-slot');
+      var modalBody = document.getElementById('modal-body');
+      var closeBtn = document.getElementById('modal-close');
+      if (!dialog || !modalBody) return;
+
+      var activeDetail = null;
+      var activeCard = null;
+
+      function restoreDetail() {
+        if (activeDetail && activeCard) {
+          activeDetail.hidden = true;
+          activeCard.appendChild(activeDetail);
+        }
+        activeDetail = null;
+        activeCard = null;
+        document.body.classList.remove('modal-open');
+      }
+
+      function openCard(card) {
+        var detail = card.querySelector('.project-detail');
+        if (!detail) return;
+        restoreDetail();
+
+        var titleEl = card.querySelector('.card-title, .project-name');
+        modalTitle.textContent = titleEl ? titleEl.textContent.trim() : '';
+
+        modalBadgeSlot.innerHTML = '';
+        var badges = card.querySelectorAll(':scope > .badge-new-project, :scope > .card-top .badge-flagship, :scope > .project-title-row .badge-coming-soon, :scope > .project-title-row .tag');
+        badges.forEach(function (b) {
+          var clone = b.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.classList.remove('rv', 'slap', 'thump', 'in');
+          clone.style.position = 'static';
+          clone.style.borderRadius = '4px';
+          modalBadgeSlot.appendChild(clone);
+        });
+        modalBadgeSlot.style.display = modalBadgeSlot.children.length ? 'flex' : 'none';
+
+        activeCard = card;
+        activeDetail = detail;
+        detail.hidden = false;
+        modalBody.innerHTML = '';
+        modalBody.appendChild(detail);
+        modalBody.scrollTop = 0;
+
+        document.body.classList.add('modal-open');
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      }
+
+      document.querySelectorAll('[data-modal-card]').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a, button, summary, details')) return;
+          openCard(card);
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            if (e.target !== card) return;
+            e.preventDefault();
+            openCard(card);
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        if (typeof dialog.close === 'function') dialog.close();
+        else { dialog.removeAttribute('open'); restoreDetail(); }
+      });
+
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) {
+          if (typeof dialog.close === 'function') dialog.close();
+          else { dialog.removeAttribute('open'); restoreDetail(); }
+        }
+      });
+
+      dialog.addEventListener('close', restoreDetail);
+    })();
+  </script>
 
   <script>
     // Scroll reveal choreography (adapted from mrcreate.studio)

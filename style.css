@@ -853,15 +853,215 @@ footer {
   }
 }
 
-.flagship-copy {
+/* ---------- Compact Clickable Cards + Detail Modal ---------- */
+[data-modal-card] {
+  cursor: pointer;
+}
+
+.card-summary {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.flagship-card .card-summary {
+  font-size: 0.95rem;
+  -webkit-line-clamp: 2;
+  margin-bottom: 1rem;
+}
+
+.card-footer-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.card-footer-hint .hint-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+[data-modal-card]:hover .card-footer-hint {
+  border-color: var(--border-hover);
+}
+
+[data-modal-card]:hover .card-footer-hint .hint-action {
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+.project-detail[hidden] {
+  display: none !important;
+}
+
+/* Native Detail Modal */
+dialog.detail-modal {
+  margin: auto;
+  width: min(740px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2.5rem);
+  padding: 0;
+  border: 1px solid var(--border-hover);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+dialog.detail-modal::backdrop {
+  background: rgba(5, 5, 5, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+dialog.detail-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: modalIn 0.34s var(--ease-back);
+}
+
+dialog.detail-modal[open]::backdrop {
+  animation: backdropIn 0.22s var(--ease-out);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  flex-shrink: 0;
+}
+
+.modal-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.modal-badge-slot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--tag-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease-out);
+}
+
+.modal-close:hover {
+  background: #222222;
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+  transform: rotate(90deg);
+}
+
+.modal-close:active {
+  transform: scale(0.92);
+}
+
+.modal-body {
+  padding: 1.35rem 1.5rem 1.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.modal-body .apk-install-panel {
+  border-top: 1px solid var(--border);
+  border-left: none;
+  padding-top: 1.15rem;
+  padding-left: 0;
   margin-bottom: 1.25rem;
+}
+
+.modal-body .bench-fill {
+  transform: scaleX(1);
+  animation: barGrow 0.65s var(--ease-out) both;
+}
+
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  dialog.detail-modal {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1.25rem);
+    border-radius: 8px;
+  }
+  .modal-header,
+  .modal-body {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
 }
 
 /* ---------- Desktop / Laptop Wide Layout (>= 960px) ---------- */
 @media (min-width: 960px) {
-  .flagship-copy {
-    margin-bottom: 0;
-  }
   body {
     padding: 0 2.25rem 5rem;
   }
@@ -872,7 +1072,7 @@ footer {
 
   header {
     padding: 2.5rem 0 1.75rem;
-    margin-bottom: 4rem;
+    margin-bottom: 3.5rem;
   }
 
   .hero {
@@ -880,7 +1080,7 @@ footer {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
     gap: 1.5rem 3rem;
     align-items: end;
-    margin-bottom: 4.5rem;
+    margin-bottom: 3.75rem;
   }
 
   .hero-main {
@@ -905,39 +1105,23 @@ footer {
   }
 
   .flagship-card {
-    padding: 2rem 2.25rem;
-  }
-
-  .flagship-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-    gap: 2rem;
-    align-items: start;
-    margin-bottom: 1.25rem;
-  }
-
-  .flagship-body .apk-install-panel {
-    border-top: none;
-    border-left: 1px solid var(--border);
-    padding-top: 0;
-    padding-left: 1.75rem;
-    margin-bottom: 0;
+    padding: 1.65rem 2rem;
   }
 
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.15rem;
     align-items: stretch;
   }
 
   .project-card--new {
     grid-column: 1 / -1;
-    padding: 2rem 2rem 1.75rem;
+    padding: 1.75rem 2rem 1.5rem;
   }
 
   .principles-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 }
 
