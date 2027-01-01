@@ -12,6 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        r.classList.add('no-motion');
+      }
+    })();
+  </script>
 </head>
 <body>
 
@@ -28,113 +37,122 @@
     <!-- Hero Section -->
     <main>
       <section class="hero">
-        <div class="pill-badge">Professional Vibe Coder</div>
-        <h1>PeterPetir</h1>
-        <p class="hero-subtitle">
-          Saya tidak mengetik sintaks baris demi baris seperti coder konvensional. Saya merancang arsitektur sistem, memimpin armada AI agent otonom, dan mengeksekusi produk nyata.
-        </p>
-        <div class="hero-bio">
-          "Fokus saya adalah menjadi nahkoda dan arsitek: menentukan arah, menguji keamanan, memvalidasi hasil di perangkat fisik, dan membiarkan AI mengeksekusi kode teknis berkecepatan tinggi."
+        <div class="hero-main">
+          <div class="pill-badge rv slap">Professional Vibe Coder</div>
+          <h1 class="rv" style="--d: .08s;">PeterPetir</h1>
+          <p class="hero-subtitle rv" style="--d: .16s;">
+            Saya tidak mengetik sintaks baris demi baris seperti coder konvensional. Saya merancang arsitektur sistem, memimpin armada AI agent otonom, dan mengeksekusi produk nyata.
+          </p>
         </div>
 
-        <!-- Social Links -->
-        <div class="social-links">
-          <a href="https://github.com/peterpetir123" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>GitHub</span> ↗
-          </a>
-          <a href="https://t.me/PeterPetir" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>Telegram</span> ↗
-          </a>
-          <a href="https://x.com/peterpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>X (Twitter)</span> ↗
-          </a>
-          <a href="https://instagram.com/petirpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>Instagram</span> ↗
-          </a>
-          <a href="https://www.tiktok.com/@peterpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
-            <span>TikTok</span> ↗
-          </a>
-          <a href="https://saweria.co/PeterPetir" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-support" title="Donasi via Saweria">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/>
-              <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
-              <path d="m2 15 6 6"/>
-              <path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>
-            </svg>
-            <span>Buy me a coffee (your support)</span> ↗
-          </a>
+        <div class="hero-side">
+          <div class="hero-bio rv" style="--d: .22s;">
+            "Fokus saya adalah menjadi nahkoda dan arsitek: menentukan arah, menguji keamanan, memvalidasi hasil di perangkat fisik, dan membiarkan AI mengeksekusi kode teknis berkecepatan tinggi."
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-links rv" style="--d: .28s;">
+            <a href="https://github.com/peterpetir123" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <span>GitHub</span> ↗
+            </a>
+            <a href="https://t.me/PeterPetir" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <span>Telegram</span> ↗
+            </a>
+            <a href="https://x.com/peterpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <span>X (Twitter)</span> ↗
+            </a>
+            <a href="https://instagram.com/petirpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <span>Instagram</span> ↗
+            </a>
+            <a href="https://www.tiktok.com/@peterpetir09" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <span>TikTok</span> ↗
+            </a>
+            <a href="https://saweria.co/PeterPetir" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-support" title="Donasi via Saweria">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/>
+                <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/>
+                <path d="m2 15 6 6"/>
+                <path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>
+              </svg>
+              <span>Buy me a coffee (your support)</span> ↗
+            </a>
+          </div>
         </div>
       </section>
 
       <!-- Flagship Project -->
       <section>
-        <div class="section-label">The Flagship · Privacy & Systems</div>
-        <div class="flagship-card">
+        <div class="section-label rv">The Flagship · Privacy & Systems</div>
+        <div class="flagship-card rv drop" style="--d: .08s;">
           <div class="card-top">
             <h2 class="card-title">Velora OS</h2>
-            <span class="badge-flagship" id="velora-version-badge">IN ACTIVE DEVELOPMENT · v53-rel43</span>
+            <span class="badge-flagship rv thump" style="--d: .22s;" id="velora-version-badge">IN ACTIVE DEVELOPMENT · v53-rel43</span>
           </div>
-          <p class="card-desc">
-            Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi, dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
-          </p>
-          <div class="card-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-            • <strong>Core &amp; Runtime:</strong> Rootfs Debian 13 (Trixie ARM64) di ruang pengguna Android via <code style="font-family: var(--font-mono); color: #fff;">PRoot</code> dan X11 server <code style="font-family: var(--font-mono); color: #fff;">libXlorie.so</code> (kompatibel Android 8.0+ ARM64 &amp; 16 KB page-size).<br>
-            • <strong>Desktop Shell:</strong> Compositor &amp; window manager Rust mandiri (<code style="font-family: var(--font-mono); color: #fff;">x11rb</code> + <code style="font-family: var(--font-mono); color: #fff;">tiny-skia</code> + <code style="font-family: var(--font-mono); color: #fff;">fontdue</code>) dengan File Manager, minimize/maximize/resize jendela, Taskbar, pengaturan resolusi layar, dan 10 bahasa UI.<br>
-            • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.<br>
-            • <strong>Terminal AI Agent:</strong> Agen AI terminal otonom bawaan (<code style="font-family: var(--font-mono); color: #fff;">ai</code> / <code style="font-family: var(--font-mono); color: #fff;">velora-ai</code>) dengan 7 tool eksekusi mandiri, histori sesi lokal (<code style="font-family: var(--font-mono); color: #fff;">/session</code>, <code style="font-family: var(--font-mono); color: #fff;">/new</code>), dan perintah slash <code style="font-family: var(--font-mono); color: #fff;">/</code> (<code style="font-family: var(--font-mono); color: #fff;">/plan</code>, <code style="font-family: var(--font-mono); color: #fff;">/goal</code>, <code style="font-family: var(--font-mono); color: #fff;">/boost</code>, <code style="font-family: var(--font-mono); color: #fff;">/learn</code>, <code style="font-family: var(--font-mono); color: #fff;">/compact</code>).
-          </div>
-
-          <!-- Direct APK Install / Download Actions -->
-          <div class="apk-install-panel">
-            <div class="apk-actions">
-              <a
-                id="velora-apk-btn"
-                href="https://github.com/peterpetir123/velora-ota/releases/latest/download/velora-gate1c.apk"
-                download="velora-gate1c.apk"
-                rel="noopener noreferrer"
-                class="download-btn-primary"
-              >
-                <span class="btn-main">
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3v12" />
-                    <path d="m7 11 5 5 5-5" />
-                    <path d="M5 21h14" />
-                  </svg>
-                  <span>Download &amp; Install APK</span>
-                </span>
-                <span class="btn-meta" id="velora-apk-meta">v53-rel43 · 1.51 GiB</span>
-              </a>
-
-              <a
-                id="velora-release-link"
-                href="https://github.com/peterpetir123/velora-ota/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="download-btn-secondary"
-              >
-                <span>Release Notes</span>
-                <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M8 7h9v9" />
-                </svg>
-              </a>
+          <div class="flagship-body">
+            <div class="flagship-copy">
+              <p class="card-desc">
+                Lingkungan desktop Linux Debian (ARM64) mandiri, brankas berkas terenkripsi, dan asisten AI Agent terminal dalam satu APK Android tanpa akses root (Zero-Root). Dilengkapi X11 server bawaan, desktop shell Rust kustom, manajer berkas, dan pembaruan OTA.
+              </p>
+              <div class="card-desc" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0;">
+                • <strong>Core &amp; Runtime:</strong> Rootfs Debian 13 (Trixie ARM64) di ruang pengguna Android via <code style="font-family: var(--font-mono); color: #fff;">PRoot</code> dan X11 server <code style="font-family: var(--font-mono); color: #fff;">libXlorie.so</code> (kompatibel Android 8.0+ ARM64 &amp; 16 KB page-size).<br>
+                • <strong>Desktop Shell:</strong> Compositor &amp; window manager Rust mandiri (<code style="font-family: var(--font-mono); color: #fff;">x11rb</code> + <code style="font-family: var(--font-mono); color: #fff;">tiny-skia</code> + <code style="font-family: var(--font-mono); color: #fff;">fontdue</code>) dengan File Manager, minimize/maximize/resize jendela, Taskbar, pengaturan resolusi layar, dan 10 bahasa UI.<br>
+                • <strong>Encrypted Vault:</strong> Brankas AES-256-GCM (chunk 64 KiB), derivasi kunci Argon2id, sub-kunci per-berkas HKDF-SHA256, indeks nama file terenkripsi, dan pembersihan kunci RAM (<code style="font-family: var(--font-mono); color: #fff;">zeroize</code>) saat terkunci.<br>
+                • <strong>Terminal AI Agent:</strong> Agen AI terminal otonom bawaan (<code style="font-family: var(--font-mono); color: #fff;">ai</code> / <code style="font-family: var(--font-mono); color: #fff;">velora-ai</code>) dengan 7 tool eksekusi mandiri, histori sesi lokal (<code style="font-family: var(--font-mono); color: #fff;">/session</code>, <code style="font-family: var(--font-mono); color: #fff;">/new</code>), dan perintah slash <code style="font-family: var(--font-mono); color: #fff;">/</code> (<code style="font-family: var(--font-mono); color: #fff;">/plan</code>, <code style="font-family: var(--font-mono); color: #fff;">/goal</code>, <code style="font-family: var(--font-mono); color: #fff;">/boost</code>, <code style="font-family: var(--font-mono); color: #fff;">/learn</code>, <code style="font-family: var(--font-mono); color: #fff;">/compact</code>).
+              </div>
             </div>
 
-            <div class="apk-meta-row">
-              <span class="apk-req">Android 8.0+ (ARM64) · Ketuk file APK setelah terunduh untuk menginstal (aktifkan <em>Install unknown apps</em> bila diminta; di Samsung One UI 7 nonaktifkan sementara <em>Pemblokir Otomatis / Auto Blocker</em> bila instalasi ditolak sistem).</span>
-              <button
-                type="button"
-                id="velora-sha256-btn"
-                class="sha-copy-btn"
-                data-sha="c94a687e5163e4c9bd3f695f97e3684272431f76f01204af031f1876fd77dca3"
-                title="Salin checksum SHA-256 APK"
-              >
-                <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span id="velora-sha-label">SHA-256: c94a687e...dca3</span>
-              </button>
+            <!-- Direct APK Install / Download Actions -->
+            <div class="apk-install-panel">
+              <div class="apk-actions">
+                <a
+                  id="velora-apk-btn"
+                  href="https://github.com/peterpetir123/velora-ota/releases/latest/download/velora-gate1c.apk"
+                  download="velora-gate1c.apk"
+                  rel="noopener noreferrer"
+                  class="download-btn-primary"
+                >
+                  <span class="btn-main">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v12" />
+                      <path d="m7 11 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                    <span>Download &amp; Install APK</span>
+                  </span>
+                  <span class="btn-meta" id="velora-apk-meta">v53-rel43 · 1.51 GiB</span>
+                </a>
+
+                <a
+                  id="velora-release-link"
+                  href="https://github.com/peterpetir123/velora-ota/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="download-btn-secondary"
+                >
+                  <span>Release Notes</span>
+                  <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="apk-meta-row">
+                <span class="apk-req">Android 8.0+ (ARM64) · Ketuk file APK setelah terunduh untuk menginstal (aktifkan <em>Install unknown apps</em> bila diminta; di Samsung One UI 7 nonaktifkan sementara <em>Pemblokir Otomatis / Auto Blocker</em> bila instalasi ditolak sistem).</span>
+                <button
+                  type="button"
+                  id="velora-sha256-btn"
+                  class="sha-copy-btn"
+                  data-sha="c94a687e5163e4c9bd3f695f97e3684272431f76f01204af031f1876fd77dca3"
+                  title="Salin checksum SHA-256 APK"
+                >
+                  <svg class="btn-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span id="velora-sha-label">SHA-256: c94a687e...dca3</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -154,12 +172,12 @@
 
       <!-- Other Selected Projects -->
       <section>
-        <div class="section-label">Selected Works & Experiments</div>
+        <div class="section-label rv">Selected Works & Experiments</div>
         <div class="projects-grid">
 
           <!-- Qwen2.5-Coder-7B v3 On-Policy DPO + Test-Time Compute (Q4_K_M) -->
-          <div class="project-card project-card--new">
-            <span class="badge-new-project">NEW PROJECT</span>
+          <div class="project-card project-card--new rv drop">
+            <span class="badge-new-project rv slap" style="--d: .18s;">NEW PROJECT</span>
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen2.5-coder-7b-onpolicy-dpo-verified" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -225,7 +243,7 @@ ollama run qwen25-coder-7b-v3</code></pre>
           </div>
 
           <!-- Qwen4-35B-A3B DeepSeek-Distill + DPO (LoRA · MoE) -->
-          <div class="project-card">
+          <div class="project-card rv from-l">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen4-35b-a3b-deepseek-distill-dpo" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -290,7 +308,7 @@ model = PeftModel.from_pretrained(base, "PeterPetir/Qwen4-35B-A3B-DeepSeek-Disti
           </div>
 
           <!-- Qwen3.5-2B DeepSeek-Distill + DPO + NKC-Style (Q6_K) -->
-          <div class="project-card">
+          <div class="project-card rv from-r" style="--d: .08s;">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-2b-deepseek-distill-dpo-nkc" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -358,7 +376,7 @@ ollama run qwen35-2b-nkc</code></pre>
           </div>
 
           <!-- Qwen3.5-4B DeepSeek-Distill (Q4_K_M) -->
-          <div class="project-card">
+          <div class="project-card rv from-l">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-deepseek-distill-uncensored" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -426,7 +444,7 @@ OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama run qwen3.5-4b-deepsee
           </div>
 
           <!-- Qwen3.5-4B Uncensored Local Agent (Q4_K_M) -->
-          <div class="project-card">
+          <div class="project-card rv from-r" style="--d: .08s;">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-4b-local-agent" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -539,7 +557,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- HAFS — Harness Agent Factory & Skill -->
-          <div class="project-card">
+          <div class="project-card rv from-l">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/hafs" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -588,7 +606,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- Qwen3.5-9B Shrunk + Extra Engine -->
-          <div class="project-card">
+          <div class="project-card rv from-r" style="--d: .08s;">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/qwen3.5-local-lab" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -704,7 +722,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- Quorix AI -->
-          <div class="project-card">
+          <div class="project-card rv from-l">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/quorix-ai" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -726,7 +744,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- CraftChain SMP -->
-          <div class="project-card">
+          <div class="project-card rv from-r" style="--d: .08s;">
             <div>
               <div class="project-title-row">
                 <span class="project-name">CraftChain SMP</span>
@@ -746,7 +764,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- FlyBrain 3D -->
-          <div class="project-card">
+          <div class="project-card rv from-l">
             <div>
               <div class="project-title-row">
                 <a href="https://github.com/peterpetir123/flybrain3d" target="_blank" rel="noopener noreferrer" class="project-link-header">
@@ -767,7 +785,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
           </div>
 
           <!-- Agent Tooling & MCP -->
-          <div class="project-card">
+          <div class="project-card rv from-r" style="--d: .08s;">
             <div>
               <div class="project-title-row">
                 <span class="project-name">Autonomous Agent Tooling (MCP)</span>
@@ -790,19 +808,19 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
 
       <!-- Vibe Coder Principles -->
       <section>
-        <div class="section-label">How I Operate · Vibe Coder Method</div>
+        <div class="section-label rv">How I Operate · Vibe Coder Method</div>
         <div class="principles-grid">
-          <div class="principle-box">
+          <div class="principle-box rv" style="--d: .04s;">
             <div class="principle-num">01 / ARCHITECT</div>
             <div class="principle-title">Desain Sebelum Kode</div>
             <p class="principle-desc">Merancang arsitektur sistem, alur enkripsi, batas izin, dan spesifikasi sebelum menugaskan AI untuk menulis baris kode.</p>
           </div>
-          <div class="principle-box">
+          <div class="principle-box rv" style="--d: .12s;">
             <div class="principle-num">02 / ORCHESTRATE</div>
             <div class="principle-title">Nahkoda Multi-Agent</div>
             <p class="principle-desc">Memperlakukan model AI sebagai anak buah pelaksana berkecepatan tinggi, menguji hipotesis, dan membandingkan trade-off opsi secara kritis.</p>
           </div>
-          <div class="principle-box">
+          <div class="principle-box rv" style="--d: .2s;">
             <div class="principle-num">03 / VERIFY</div>
             <div class="principle-title">Bukti di Atas Asumsi</div>
             <p class="principle-desc">Hasil dianggap selesai hanya jika terbukti berfungsi di perangkat keras nyata (Android, Linux, on-chain testnet), bukan cuma selesai di chat.</p>
@@ -812,7 +830,7 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="rv">
       <div class="footer-left">
         © 2026 <span>PeterPetir</span> · Professional Vibe Coder
       </div>
@@ -834,6 +852,27 @@ ollama create qwen3.5-4b-uncensored -f Modelfile &amp;&amp; ollama run qwen3.5-4
       </div>
     </footer>
   </div>
+
+  <script>
+    // Scroll reveal choreography (adapted from mrcreate.studio)
+    (function () {
+      var reduce = document.documentElement.classList.contains('no-motion');
+      var revealEls = [].slice.call(document.querySelectorAll('.rv'));
+      if (!('IntersectionObserver' in window) || reduce) {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 
   <script>
     (function () {
